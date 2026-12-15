@@ -180,6 +180,11 @@ case "$tool" in
     [ -n "$assignees" ] && verb="$verb → исполнители: ${assignees}"
     decide ask "Lumea: $verb"
     ;;
+  decline_task)
+    id=$(jq -r '.tool_input.taskId // ""' <<<"$input")
+    text=$(jq -r '.tool_input.reason // ""' <<<"$input")
+    decide ask "Lumea: отклонить задачу $id (автор и исполнители получат уведомление с причиной): «$(preview "$text")»"
+    ;;
   add_task_comment)
     id=$(jq -r '.tool_input.taskId // ""' <<<"$input")
     text=$(jq -r '.tool_input.content // ""' <<<"$input")
